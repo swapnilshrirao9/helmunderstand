@@ -1,0 +1,9 @@
+deployment:
+   name: ado-dotnet-helm
+   image: swapnilsks/ado_dotnet:74
+   namespace: ado-dotnet
+   template:
+     app: ado-dotnet-helm
+service:
+  name: ado-dotnet-service-helm
+

@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: {{ .Values.deployment.name }}
+  name: {{ .Values.deployment.name }}
+  namespace: {{ .Values.deployment.namespace }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Values.deployment.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.deployment.template.app }}
+    spec:
+      imagePullSecrets:
+      - name: dockersecret
+      containers:
+      - image: {{ .Values.deployment.image }}
+        name: ado-dotnet-ltnwk
+        ports:
+        - containerPort: 8080
